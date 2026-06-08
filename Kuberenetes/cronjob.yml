@@ -1,0 +1,25 @@
+apiVersion: batch/v1
+kind: CronJob
+
+metadata:
+  name: backup-cronjob
+  namespace: dev
+
+spec:
+  schedule: "*/5 * * * *"
+
+  jobTemplate:
+    spec:
+      template:
+        spec:
+          containers:
+          - name: backup
+
+            image: busybox
+
+            command:
+            - /bin/sh
+            - -c
+            - echo "Backup running"
+
+          restartPolicy: OnFailure

@@ -1,0 +1,5 @@
+kubectl get all -n dev
+kubectl get ingress -n dev
+kubectl get pvc -n dev
+kubectl get hpa -n dev
+kubectl get cronjob -n dev
